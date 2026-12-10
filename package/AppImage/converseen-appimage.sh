@@ -13,6 +13,7 @@ export DESKTOP=/usr/share/applications/net.fasterland.converseen.desktop
 export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|*$ARCH.AppImage.zsync"
 export OUTNAME=Converseen-"$VERSION"-anylinux-"$ARCH".AppImage
 export OUTPATH=./dist
+export USE_HOST_DRIVERS=1
 
 # Deploy dependencies
 wget --retry-connrefused --tries=30 "$SHARUN" -O ./quick-sharun
