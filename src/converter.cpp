@@ -84,6 +84,10 @@ void Converter::run()
         try {
             my_image.read(m_fileNameIn.toStdString());
             my_image.autoOrient();
+
+            // Render the PDF page here, so that resize, rotation and flip are applied to it
+            if (my_image.magick() == "PDF")
+                my_image = convertPDFtoImage(my_image);
         } catch (Error &error) {
             m_conv_status = -1;
 
@@ -285,7 +289,6 @@ void Converter::setRemoveMetadata(const bool &value)
 bool Converter::writeImage(Image &my_image, const QString &format, const int &quality, const QString &out, QString &error_status)
 {
     bool is_writable = true;
-    QString inputFormat = QString::fromLocal8Bit(my_image.magick().c_str());
 
     // TODO: This will be fixed in 1.0 version :^)
     if (format == "hif")
@@ -304,10 +307,6 @@ bool Converter::writeImage(Image &my_image, const QString &format, const int &qu
                            .arg(QString::fromStdString(my_image.magick().c_str()));
 
         return false;
-    }
-
-    if (inputFormat == "PDF") {
-        my_image = convertPDFtoImage(my_image);
     }
 
     QStringList excludedFormats;
